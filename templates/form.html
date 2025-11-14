@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Insetário Digital</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Raleway:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Raleway", sans-serif;
+            color: #5B3A29;
+            background: url("/static/fundo_insetario.png") no-repeat center center fixed;
+            background-size: cover;
+            background-position: center 20%;
+        }
+
+        header {
+            background-color: #E98A4A;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 40px;
+            height: 65px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 10;
+        }
+
+        .titulo-curvado {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 320px;
+            height: 65px;
+        }
+
+        .titulo-curvado svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav a,
+        nav span {
+            position: relative;
+            text-decoration: none;
+            color: #7a3312;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover,
+        nav span:hover {
+            color: #FFFBEF;
+        }
+
+        nav a::after,
+        nav span::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after,
+        nav span:hover::after {
+            width: 100%;
+        }
+
+        nav .ativo {
+            color: white;
+        }
+
+        nav .ativo::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            cursor: pointer;
+            width: 28px;
+            height: 20px;
+        }
+
+        .menu-toggle div {
+            background-color: #7a3312;
+            height: 3px;
+            margin: 3px 0;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        main {
+            padding-top: 110px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-box {
+            background-color: #f4c085;
+            width: 340px;
+            padding: 25px;
+            box-shadow: 4px 4px 10px rgba(240, 155, 96, 0.5);
+            border: 1px solid #d68a4a;
+            text-align: left;
+            margin-top: 30px;
+            border-radius: 0;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 6px 6px 14px rgba(240, 155, 96, 0.55);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            font-size: 1.2rem;
+            color: #6c2d0d;
+            text-shadow: 0 0 4px rgba(255, 255, 255, 0.5);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"],
+        input[type="url"],
+        textarea {
+            width: 100%;
+            padding: 6px;
+            border: 1.5px solid #f09b60;
+            background-color: #fff6ed;
+            resize: none;
+            font-family: "Raleway", sans-serif;
+            outline: none;
+            border-radius: 0;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="url"]:focus,
+        textarea:focus {
+            border: 2px solid #f09b60;
+            box-shadow: 0 0 6px rgba(240,155,96,0.25);
+            background-color: #fffaf5;
+        }
+
+        textarea {
+            height: 70px;
+        }
+
+        .botoes {
+            display: flex;
+            justify-content: center;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: #f09b60;
+            color: #fff;
+            border: none;
+            padding: 8px 24px;
+            cursor: pointer;
+            font-family: "Raleway", sans-serif;
+            border-radius: 15px;
+            transition: background-color 0.2s ease, transform 0.08s ease, box-shadow 0.2s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background-color: #e48a50;
+            box-shadow: 0 0 10px rgba(244,192,133,0.6);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        footer {
+            background-color: #E98A4A;
+            color: #fffdf8;
+            text-align: center;
+            padding: 10px 0;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            margin-top: 60px;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+        }
+
+        footer span {
+            color: #7a3312;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                background-color: #E98A4A;
+                position: absolute;
+                top: 65px;
+                right: 0;
+                width: 100%;
+                padding: 10px 0;
+                box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+            }
+
+            nav a,
+            nav span {
+                display: block;
+                padding: 10px 20px;
+                font-size: 15px;
+            }
+
+            nav a:hover,
+            nav span:hover {
+                background-color: rgba(255,255,255,0.15);
+            }
+
+            nav.ativo {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .titulo-curvado {
+                width: 240px;
+            }
+
+            .form-box {
+                width: 90%;
+                padding: 18px;
+            }
+
+            footer {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="titulo-curvado">
+            <svg viewBox="0 0 500 140" xmlns="http://www.w3.org/2000/svg">
+                <path id="curva" d="M80,90 Q250,45 420,90" fill="transparent"/>
+                <circle cx="60" cy="90" r="6" fill="#7a3312"/>
+                <circle cx="440" cy="90" r="6" fill="#7a3312"/>
+                <text fill="#7a3312" font-family="'Dancing Script', cursive" font-size="58" font-weight="700">
+                    <textPath href="#curva" startOffset="50%" text-anchor="middle">
+                        Insetário Digital
+                    </textPath>
+                </text>
+            </svg>
+        </div>
+
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+
+        <nav id="menu">
+            <a href="{{ url_for('index') }}">COLEÇÃO</a>
+            <span class="ativo">CADASTRAR INSETO</span>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-box">
+            <h2>Adicionar novo inseto</h2>
+
+            <form method="POST">
+                <label>Nome comum:</label>
+                <input type="text" name="nome" required>
+
+                <label>Nome científico:</label>
+                <input type="text" name="cientifico" required>
+
+                <label>Local encontrado:</label>
+                <input type="text" name="local" required>
+
+                <label>Descrição:</label>
+                <textarea name="descricao"></textarea>
+
+                <label>URL da imagem:</label>
+                <input type="url" name="imagem" placeholder="https://exemplo.com/imagem.jpg">
+
+                <div class="botoes">
+                    <button type="submit">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        © 2025 <span>Leticia</span> — Insetário Digital
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById("menu");
+            menu.classList.toggle("ativo");
+        }
+    </script>
+</body>
+</html>
